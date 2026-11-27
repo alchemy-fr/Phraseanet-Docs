@@ -1,0 +1,71 @@
+Version 4.2
+===========
+
+4.2.0
+-----
+
+Major platform upgrade: Phraseanet now runs on **PHP 8.5**. This release
+contains breaking changes for plugins and custom code.
+
+Platform
+********
+
+* PHP 7.0 → 8.5 (see the :doc:`prerequisites <../Prerequisite>`)
+* Silex 1 → Silex 2 / Pimple 3, Symfony 7.4, Twig 3
+* Doctrine DBAL 3, Doctrine Migrations 3, Doctrine ORM 2.20
+* Guzzle 7, PHPUnit 11
+* Media libraries: phpexiftool 4, php-ffmpeg 1.4, imagine 1.5
+* Docker images rebuilt on ``alchemyfr/phraseanet-base:2.0.0``
+  (Debian 13, PHP 8.5, FFmpeg 7.1, GPAC 2.4)
+
+Security
+********
+
+* PHRAS-4193: fix an unauthenticated remote code execution through the
+  internal ``/_fragment`` route. Nginx blocks ``/_fragment`` and strips the
+  ``X-Original-URL`` / ``X-Rewrite-URL`` headers.
+* PHRAS-4195: Nginx upgraded to 1.31.9 (NGINX2Root vulnerabilities).
+* The modify right is now required by Prod tools record actions, the rotate
+  tool and story edition through API V1.
+* Escape the feed entry subtitle and the lightbox feed title (XSS).
+
+New features
+************
+
+* PHRAS-4197: new :ref:`API access <API-Access>` right. Only users holding it
+  (or administrators) can open the *Developer* area to create API
+  applications and tokens. Existing tokens keep working.
+* SAML service provider container upgraded to SimpleSAMLphp 2.5; its
+  configuration lives in the Phraseanet config dir and its sessions are
+  stored in Redis.
+
+Removed
+*******
+
+* Flash uploader: the HTML5 uploader is always used.
+
+Upgrade
+*******
+
+* PHP **8.5** is required.
+* Plugins must be compatible with Silex 2 / Pimple 3, Twig 3 and Doctrine
+  DBAL 3. Plugins built for 4.1 must be updated before upgrading Phraseanet.
+* A plugin whose manifest declares a ``maximum-phraseanet-version`` lower
+  than or equal to ``4.2`` is rejected (the maximum is exclusive).
+* The upgrade patch grants the API access right to administrators and to
+  owners of an API application; the granted accounts are written to the log.
+* Run the configuration and databases migration:
+
+  .. code-block:: bash
+
+      bin/setup system:upgrade
+
+================
+Github Changelog
+================
+
+* `Version 4.2.0 <https://github.com/alchemy-fr/Phraseanet/releases/tag/4.2.0>`_
+
+.. note::
+
+    If your version is not in this list, please use the `Github tag search <https://github.com/alchemy-fr/Phraseanet/tags>`_.

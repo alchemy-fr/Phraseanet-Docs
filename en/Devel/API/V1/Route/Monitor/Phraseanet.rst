@@ -53,7 +53,7 @@ Response sample
         "phraseanet": {
           "version": {
             "name": "Buxus",
-            "number": "4.1.3"
+            "number": "4.2.0"
           },
           "environment": "prod",
           "debug": false,

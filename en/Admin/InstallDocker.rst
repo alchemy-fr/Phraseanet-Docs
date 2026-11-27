@@ -3,7 +3,7 @@ Install with Docker
 
 .. topic:: The essential
 
-    Version 4.1 introduce the ability to start a Phraseanet Docker stack.
+    Since version 4.1, Phraseanet can be started as a Docker stack.
 
 
 Why Docker?

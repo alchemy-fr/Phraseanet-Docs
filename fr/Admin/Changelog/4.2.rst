@@ -1,0 +1,78 @@
+Version 4.2
+===========
+
+4.2.0
+-----
+
+Mise à niveau majeure de la plateforme : Phraseanet fonctionne désormais sous
+**PHP 8.5**. Cette version contient des changements incompatibles pour les
+plugins et les développements spécifiques.
+
+Plateforme
+**********
+
+* PHP 7.0 → 8.5 (voir les :doc:`pré-requis <../Prerequis>`)
+* Silex 1 → Silex 2 / Pimple 3, Symfony 7.4, Twig 3
+* Doctrine DBAL 3, Doctrine Migrations 3, Doctrine ORM 2.20
+* Guzzle 7, PHPUnit 11
+* Bibliothèques média : phpexiftool 4, php-ffmpeg 1.4, imagine 1.5
+* Images Docker reconstruites sur ``alchemyfr/phraseanet-base:2.0.0``
+  (Debian 13, PHP 8.5, FFmpeg 7.1, GPAC 2.4)
+
+Sécurité
+********
+
+* PHRAS-4193 : correction d'une exécution de code à distance sans
+  authentification via la route interne ``/_fragment``. Nginx bloque
+  ``/_fragment`` et supprime les en-têtes ``X-Original-URL`` /
+  ``X-Rewrite-URL``.
+* PHRAS-4195 : Nginx mis à jour en 1.31.9 (vulnérabilités NGINX2Root).
+* Le droit de modification est exigé par les actions des outils de Prod,
+  l'outil de rotation et l'édition de reportages via l'API V1.
+* Échappement du sous-titre des entrées de publication et du titre des
+  publications dans la Lightbox (XSS).
+
+Nouveautés
+**********
+
+* PHRAS-4197 : nouveau droit :ref:`Accès API <Acces-API>`. Seuls les
+  utilisateurs qui en disposent (et les administrateurs) accèdent à l'espace
+  *Développeur* pour créer des applications et des jetons d'API. Les jetons
+  existants continuent de fonctionner.
+* Conteneur du fournisseur de service SAML mis à jour vers SimpleSAMLphp 2.5 ;
+  sa configuration est stockée dans le répertoire de configuration de
+  Phraseanet et ses sessions dans Redis.
+
+Suppressions
+************
+
+* Uploader Flash : l'uploader HTML5 est toujours utilisé.
+
+Mise à jour
+***********
+
+* PHP **8.5** est requis.
+* Les plugins doivent être compatibles avec Silex 2 / Pimple 3, Twig 3 et
+  Doctrine DBAL 3. Les plugins écrits pour la 4.1 doivent être mis à jour
+  avant la mise à jour de Phraseanet.
+* Un plugin dont le manifeste déclare une ``maximum-phraseanet-version``
+  inférieure ou égale à ``4.2`` est refusé (la version maximale est
+  exclue).
+* Le patch de mise à jour attribue le droit Accès API aux administrateurs et
+  aux propriétaires d'une application API ; la liste des comptes concernés
+  est écrite dans les logs.
+* Lancer la migration de la configuration et des bases :
+
+  .. code-block:: bash
+
+      bin/setup system:upgrade
+
+================
+Changelog Github
+================
+
+* `Version 4.2.0 <https://github.com/alchemy-fr/Phraseanet/releases/tag/4.2.0>`_
+
+.. note::
+
+    Si votre version n'apparaît pas dans cette liste, veuillez utiliser la `recherche par tag depuis Github <https://github.com/alchemy-fr/Phraseanet/tags>`_.

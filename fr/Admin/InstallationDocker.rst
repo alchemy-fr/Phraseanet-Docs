@@ -3,7 +3,7 @@ Installation sous Docker
 
 .. topic:: L'essentiel
 
-    La version 4.1 permet de démarrer une Stack Phraseanet avec Docker.
+    Depuis la version 4.1, Phraseanet peut être démarré sous forme de Stack Docker.
 
 
 Pourquoi Docker ?

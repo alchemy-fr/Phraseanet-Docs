@@ -41,7 +41,7 @@ Previous example displays the available commands:
  This is free software, and you are welcome to redistribute it
  under certain conditions; type `about:license' for details.
 
- KONSOLE KOMMANDER version Buxus 4.1.3
+ KONSOLE KOMMANDER version Buxus 4.2.0
 
  Usage:
    command [options] [arguments]
@@ -239,7 +239,7 @@ This command displays available commands in Setup:
  This is free software, and you are welcome to redistribute it
  under certain conditions; type `about:license' for details.
 
- SETUP version Buxus 4.1.3
+ SETUP version Buxus 4.2.0
 
  Usage:
    command [options] [arguments]

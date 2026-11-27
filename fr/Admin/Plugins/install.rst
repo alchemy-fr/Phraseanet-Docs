@@ -62,8 +62,8 @@ l'exemple ci-dessous :
         "homepage" : "http://example.com/project/example",
         "license"     : "MIT",
         "version"     : "0.1",
-        "minimum-phraseanet-version": "4.0",
-        "maximum-phraseanet-version": "4.1",
+        "minimum-phraseanet-version": "4.2",
+        "maximum-phraseanet-version": "4.3",
         "twig-paths": ["custom-twig-views"],
         "services" : [
             {
