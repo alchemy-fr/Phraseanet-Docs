@@ -9,8 +9,20 @@ Elle rassemble des informations, exemples et ressources complémentaires pour
 utiliser l’API Phraseanet.
 Des questions peuvent être posées dans le :doc:`forum </Devel/Forums>`.
 
-La version stable de l’API Phraseanet est la 1.4.1 sur les versions 3.8.6+ de
-Phraseanet.
+Phraseanet 4.2 expose les versions suivantes de l'API :
+
+* :doc:`API V1 <API/V1>` (``/api/v1/``) et :doc:`API V2 <API/V2>`
+  (``/api/v2/``) : version 2.0.0
+* :doc:`API V3 <API/V3>` (``/api/v3/``) : version 3.0.0
+
+La version de l'API est renvoyée dans le champ ``api_version`` de chaque
+réponse. Les évolutions sont décrites dans le :doc:`changelog de l'API <API/Changelog>`.
+
+.. note::
+
+    Depuis Phraseanet 4.2, la création d'applications et de clés d'API
+    nécessite le droit :ref:`Accès API <Acces-API>` (voir
+    :doc:`ApplicationDeveloper`).
 
 Bibliothèques
 -------------
